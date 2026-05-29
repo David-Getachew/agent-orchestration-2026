@@ -1,0 +1,107 @@
+/* Google Fonts — must precede @import "tailwindcss" */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap');
+
+@import "tailwindcss";
+
+/* Tailwind v4 CSS-first theme tokens */
+@theme {
+  --font-sans: 'Outfit', system-ui, sans-serif;
+  --color-fire-from: #f97316;
+  --color-fire-to:   #dc2626;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: #f8fafc;
+  font-family: 'Outfit', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── Fiery gradient helpers (used on elements Tailwind can't JIT inline) ── */
+.fire-gradient-bg {
+  background: linear-gradient(to right, #f97316, #dc2626);
+}
+.fire-gradient-text {
+  background: linear-gradient(to right, #f97316, #dc2626);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.fire-border-top::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(to right, #f97316, #dc2626);
+  border-radius: 12px 12px 0 0;
+  pointer-events: none;
+}
+
+/* ── Terminal cursor ── */
+@keyframes cursor-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+.cursor-blink {
+  display: inline-block;
+  width: 8px;
+  height: 14px;
+  background: #f97316;
+  margin-left: 2px;
+  vertical-align: middle;
+  border-radius: 1px;
+  animation: cursor-blink 1s step-end infinite;
+}
+
+/* ── Agent card active glow ── */
+@keyframes active-ring-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+  50%       { box-shadow: 0 0 0 6px rgba(249, 115, 22, 0.18); }
+}
+.active-glow {
+  animation: active-ring-pulse 1.8s ease-in-out infinite;
+}
+
+/* ── Completion glow burst (fires 3× then stops) ── */
+@keyframes completion-burst {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(249, 115, 22, 0); }
+  50%       { box-shadow: 0 0 0 10px rgba(249, 115, 22, 0.2); }
+}
+.completion-glow {
+  animation: completion-burst 1.2s ease-in-out 3;
+}
+
+/* ── Flow-dot traveller ── */
+@keyframes flow-dot {
+  0%   { left: 0%;   opacity: 1; }
+  80%  { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+.flow-dot {
+  animation: flow-dot 1.4s ease-in-out infinite;
+}
+
+/* ── Fade-up entrance ── */
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.fade-up {
+  animation: fade-up 0.4s ease both;
+}
+
+/* ── Progress bar gradient fill ── */
+.progress-fill {
+  background: linear-gradient(to right, #f97316, #dc2626);
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Terminal scrollbar ── */
+.terminal-body::-webkit-scrollbar        { width: 4px; }
+.terminal-body::-webkit-scrollbar-track  { background: transparent; }
+.terminal-body::-webkit-scrollbar-thumb  { background: #334155; border-radius: 2px; }
